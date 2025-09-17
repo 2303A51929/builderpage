@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi App Demo - Builder Pattern</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Global ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d9f1f1 0%, #f3d9f7 100%);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(90deg, #4bb8a9, #845ec2);
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+    .navbar div {
+      padding: 12px 24px;
+      margin: 6px;
+      background-color: rgba(255,255,255,0.2);
+      color: #ffffff;
+      cursor: pointer;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    .navbar div:hover {
+      background-color: rgba(255,255,255,0.35);
+    }
+    .navbar .active {
+      background: #ffffff;
+      color: #4bb8a9;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    /* ===== Content Box ===== */
+    .content {
+      background: #ffffff;
+      margin: 30px auto;
+      padding: 25px;
+      max-width: 500px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #4bb8a9;
+      font-weight: 600;
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin-top: 12px;
+      color: #444;
+    }
+
+    /* ===== Form Inputs ===== */
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #cfcfcf;
+      border-radius: 8px;
+      background: #f7f9fc;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #845ec2;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(132,94,194,0.4);
+    }
+
+    /* ===== Button ===== */
+    button {
+      width: 100%;
+      background: linear-gradient(90deg, #4bb8a9, #845ec2);
+      color: white;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #3aa093, #744ab5);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll(".content").forEach(div => div.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
+      document.querySelectorAll(".navbar div").forEach(nav => nav.classList.remove("active"));
+      document.getElementById(tabId + "-tab").classList.add("active");
+    }
+  </script>
+</head>
+
+<body onload="showTab('food')">
+
+  <div class="navbar">
+    <div id="food-tab" onclick="showTab('food')">🍕 Food</div>
+    <div id="banking-tab" onclick="showTab('banking')">🏦 Banking</div>
+    <div id="ecommerce-tab" onclick="showTab('ecommerce')">💻 E-commerce</div>
+    <div id="ride-tab" onclick="showTab('ride')">🚖 Ride</div>
+  </div>
+
+  <!-- Food Delivery -->
+  <div id="food" class="content">
+    <h2>Build Pizza Order</h2>
+    <label>Pizza Size</label>
+    <select>
+      <option>Small</option>
+      <option>Medium</option>
+      <option>Large</option>
+    </select>
+
+    <label>Toppings</label>
+    <input type="text" placeholder="Cheese, Olives, Mushrooms">
+
+    <label>Add-ons</label>
+    <input type="text" placeholder="Coke, Garlic Bread">
+
+    <label>Delivery Preference</label>
+    <select>
+      <option>Pickup</option>
+      <option>Home Delivery</option>
+    </select>
+
+    <button>Confirm Order</button>
+  </div>
+
+  <!-- Banking -->
+  <div id="banking" class="content">
+    <h2>Apply for Loan</h2>
+    <label>Customer Name</label>
+    <input type="text" placeholder="Enter full name">
+
+    <label>Loan Type</label>
+    <select>
+      <option>Home Loan</option>
+      <option>Car Loan</option>
+      <option>Personal Loan</option>
+    </select>
+
+    <label>Interest Rate (%)</label>
+    <input type="number" placeholder="7.5">
+
+    <label>Upload Documents</label>
+    <input type="text" placeholder="ID Proof, Salary Slip">
+
+    <button>Submit Application</button>
+  </div>
+
+  <!-- E-commerce -->
+  <div id="ecommerce" class="content">
+    <h2>Customize Laptop</h2>
+    <label>RAM (GB)</label>
+    <input type="number" placeholder="8">
+
+    <label>Storage (GB)</label>
+    <input type="number" placeholder="512">
+
+    <label>Graphics Card</label>
+    <select>
+      <option>Integrated</option>
+      <option>NVIDIA GTX 1650</option>
+      <option>RTX 3060</option>
+    </select>
+
+    <label>Warranty (Years)</label>
+    <input type="number" placeholder="2">
+
+    <button>Place Order</button>
+  </div>
+
+  <!-- Ride-Hailing -->
+  <div id="ride" class="content">
+    <h2>Book a Ride</h2>
+    <label>Pickup Location</label>
+    <input type="text" placeholder="Enter pickup point">
+
+    <label>Drop Location</label>
+    <input type="text" placeholder="Enter drop point">
+
+    <label>Vehicle Type</label>
+    <select>
+      <option>Sedan</option>
+      <option>SUV</option>
+      <option>Auto</option>
+    </select>
+
+    <label>Pickup Time</label>
+    <input type="time">
+
+    <label>Payment Method</label>
+    <select>
+      <option>Cash</option>
+      <option>UPI</option>
+      <option>Credit Card</option>
+    </select>
+
+    <button>Confirm Ride</button>
+  </div>
+
+</body>
+</html>
